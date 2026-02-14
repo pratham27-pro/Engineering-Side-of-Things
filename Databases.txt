@@ -1,0 +1,23 @@
+# ORM talks to the client and the client talks to the Database. The examples of ORM include mongoose etc.
+
+Whenever a query is written and sent to the db, it hits these in the exact order irrespective of whether it is a SQL query or a non relational db query:
+1. Query Parser - It converts it into AST (basically understandable tree structure). Then parsing happens i.e. breaking it into smaller keywords (tokens) like if, else, equal sign etc. It checks for semantics like syntax error and stuff. Then converted into tree.
+2. Query Optimizer - The tree generated is then thrown to the Optimizer. It improves the "costs" in the db like faster execution, etc. Optimization has no strict boundaries. It may be related to execution speed, the time to run a query, anything...
+(A lot of variables in this.)
+3. Execution Engine - This is the CEO of the db. It handles how the client request will come and how can I send it back in the quickest way possible. It doesn't do everything on its own but pings rest of the things to do things faster and faster and update it.
+4. Cache - Caches the most frequent accessed data. The CEO always asks the cache first.
+5. Utility Functions - Authorization, backup, metrics
+
+6. Data File and Index File - 
+There are two portion about how your data is magnetically being engraved into the disk. The "Data File" is the actual data; nothing else. This is where the varieties in the dbs occur.
+The "Index File" is the Meta data. Meta data means the data about the data which is searchable.
+
+7. Storage Engine - All of this data file and index file is done by the storage engine. Usually referred to as the Junior CEO. Helps to store all of this data into the disk. More powerful the storage engine, more powerful the db is. It uses B trees, B+ Trees and further Hash indexes.
+8. Managers - Transaction Manager, Lock Manager, Recovery Manager
+Transaction Manager oversees that if it happens, it happens. It doesn't happens partially. `The Transaction should be guaranteed`.
+How it does this depends on the Lock Manager. 
+The Lock Manager does 2 things - 
+i. If you want write data then it grants you access to that particular portion of the disk. It also ensures that no two parallel tasks are performed writing on that same part of the disk.
+ii. However if you want to read stuff then it allowed shared reading.
+It uses lock table management.
+Recovery Manager uses the append only data structure. It allows the db to have point in time recovery.
